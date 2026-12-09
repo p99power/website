@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P99: the deal desk for power</title>
+<meta name="description" content="Due diligence and valuation for power M&amp;A, on one deal ontology. Every finding cited, priced and carried to closing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Circuit (custom direction) · genre: modern-minimal · theme: custom (P99 brand kit, ink) · job: book (request a conversation) · draw: custom
+ * signature: one live circuit runs the length of the page. The cursor is the sun on a solar panel; current crosses a transmission line, runs down the margin past the deal ontology, waits at an open switch (signing) that closes as you scroll (closing), then lights a lamp in a plain room at the contact.
+ * axes: ink/serif-display/warm-light · posture: restrained type, one loud motif · v5 */
+/* waive 39b: the findings are list rows of an interactive diagram · waive 80: the ontology is a labelled interactive diagram · waive 77: lists carry the sections */
+:root {
+  color-scheme: dark;
+  --color-ink: #0E1621; --color-ink-2: #1A2433; --color-ink-3: #253144;
+  --color-on-ink: #F6F5F2; --color-on-ink-2: #AEB6C2; --color-on-ink-3: #9AA4B3; --color-on-ink-rule: #2E3A4D; --color-rule-2: #3A475C;
+  --color-red-on-ink: #E0707C; --color-pos: #6FB58E; --color-focus: #E0707C; --color-warm: #FFD98A;
+  --font-display: "Source Serif 4", Georgia, ui-serif, serif; --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; --font-figure: "IBM Plex Mono", ui-monospace, monospace;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-title: clamp(1.3rem, 0.6vw + 1rem, 1.6rem); --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.375rem);
+  --text-section: clamp(2rem, 2.4vw + 1rem, 3.25rem); --text-display: clamp(2.9rem, 5.2vw + 1rem, 5.75rem);
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --container: 1280px; --gutter: 64px; --gap: 32px; --section: 128px;
+  --radius: 2px; --ease: cubic-bezier(0.16, 1, 0.3, 1); --dur: 200ms;
+}
+@media (max-width: 60rem) { :root { --gutter: 32px; --section: 88px; } }
+@media (max-width: 40rem) { :root { --gutter: 26px; --section: 64px; --gap: 16px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 24px; scrollbar-color: var(--color-rule-2) var(--color-ink); }
+body { margin: 0; background: var(--color-ink); color: var(--color-on-ink); font: 400 var(--text-md)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+::selection { background: color-mix(in oklab, var(--color-red-on-ink) 35%, transparent); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.06; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); max-width: 11ch; }
+h2 { font-size: var(--text-section); max-width: 22ch; }
+h3 { font-size: var(--text-title); line-height: 1.2; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.btn { display: inline-flex; align-items: center; white-space: nowrap; min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius); font-weight: 500; text-decoration: none; background: var(--color-on-ink); color: var(--color-ink); transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.btn:hover { background: #FFFFFF; }
+.btn:active { transform: translateY(1px); }
+.btn--sm { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.link { font-weight: 500; text-decoration: underline; text-decoration-color: var(--color-red-on-ink); }
+.link:hover { text-decoration-thickness: 2px; }
+.section { padding-block: var(--section); }
+.head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
+.head h2 { grid-column: 1 / span 7; }
+.head p { grid-column: 8 / span 5; color: var(--color-on-ink-2); }
+@media (max-width: 60rem) { .head h2, .head p { grid-column: 1 / -1; } }
+
+/* the circuit */
+#circuit { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: 1; }
+.scene { position: relative; }
+.scene__hint { position: absolute; right: 0; bottom: 0; font: 400 var(--text-xs)/1.4 var(--font-figure); color: var(--color-on-ink-3); }
+.scene__hint .touch { display: none; }
+@media (hover: none) { .scene__hint .mouse { display: none; } .scene__hint .touch { display: inline; } }
+.split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.split__text { display: grid; gap: var(--space-lg); justify-items: start; }
+.split__text > p { color: var(--color-on-ink-2); max-width: 44ch; }
+@media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .split > .scene { order: 2; } }
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-on-ink-rule); width: 100%; }
+.rows li { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-on-ink-rule); font-size: var(--text-sm); }
+.rows li span:last-child { color: var(--color-on-ink-3); text-align: right; }
+</style>
+</head>
+<body>
+<canvas id="circuit" aria-hidden="true"></canvas>
+<div class="page">
+
+<style>
+.hero { min-height: min(900px, 100svh); display: flex; flex-direction: column; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 88px; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; }
+.brand svg { width: 44px; height: auto; fill: currentColor; }
+.brand span { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; letter-spacing: -0.01em; }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); font-size: var(--text-sm); }
+.nav__links a:not(.btn) { text-decoration: none; color: var(--color-on-ink-2); }
+.nav__links a:not(.btn):hover { color: var(--color-on-ink); }
+.hero__grid { flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-xl) var(--space-lg); }
+.hero__body { display: grid; gap: var(--space-lg); justify-items: start; }
+.hero__lead { font-size: var(--text-lead); max-width: 30ch; color: var(--color-on-ink-2); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); padding-top: var(--space-xs); }
+.hero__meta { font-size: var(--text-xs); color: var(--color-on-ink-3); padding-top: var(--space-md); }
+.scene--solar { height: clamp(320px, 52vh, 480px); }
+@media (max-width: 60rem) { .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .scene--solar { height: 300px; } .hero { min-height: 0; } }
+@media (max-width: 48rem) { .nav__links a:not(.btn) { display: none; } }
+@media (max-width: 24rem) { .nav .btn--sm { padding: 0 var(--space-sm); } .brand span { display: none; } }
+</style>
+<header class="hero" id="top">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="P99, home"><svg viewBox="20 22 160 113" aria-hidden="true"><path fill-rule="evenodd" d="M64 62a36 36 0 1 0 72 0a36 36 0 1 0 -72 0Z M74 62a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z"/><path d="M33.24 130.39L77.19 49.59L68.41 44.81L24.45 125.61ZM175.55 125.61L131.59 44.81L122.81 49.59L166.76 130.39Z"/></svg><span>P99</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#offer">What we do</a>
+      <a href="#ontology">Ontology</a>
+      <a href="#asset">Your data</a>
+      <a class="btn btn--sm" href="#contact">Request a conversation</a>
+    </nav>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__body">
+      <h1>The deal desk for power</h1>
+      <p class="hero__lead">Due diligence and valuation for power M&amp;A, on one deal ontology</p>
+      <div class="hero__actions">
+        <a class="btn" href="#contact">Request a conversation</a>
+        <a class="link" href="#ontology">See how a finding is handled</a>
+      </div>
+      <p class="hero__meta">Solar, wind, storage, hydro, thermal and grid. Buy-side, sell-side and financing.</p>
+    </div>
+    <div class="scene scene--solar" id="scene-solar" aria-hidden="true"><p class="scene__hint"><span class="mouse">Your cursor is the sun</span><span class="touch">Scroll to follow the current</span></p></div>
+  </div>
+</header>
+
+<main>
+<style>
+#offer { padding-top: 0; }
+.scene--grid { height: 250px; margin-bottom: var(--space-2xl); }
+@media (max-width: 60rem) { .scene--grid { height: 210px; } }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr); gap: var(--gap); margin-top: var(--space-2xl); }
+.pillar { display: grid; gap: var(--space-md); align-content: start; padding-top: var(--space-lg); border-top: 2px solid var(--color-on-ink); }
+.pillar > p { color: var(--color-on-ink-2); max-width: 46ch; }
+.offer__arrow { align-self: center; justify-self: center; font-family: var(--font-display); font-size: 2.25rem; color: var(--color-red-on-ink); }
+@media (max-width: 48rem) { .offer { grid-template-columns: minmax(0, 1fr); } .offer__arrow { transform: rotate(90deg); } }
+</style>
+<section class="section" id="offer" aria-labelledby="offer-title">
+  <div class="container">
+    <div class="scene scene--grid" id="scene-grid" aria-hidden="true"></div>
+    <div class="head">
+      <h2 id="offer-title">Diligence and valuation, in one system</h2>
+      <p>Most teams reconcile AI output and adviser reports by hand. P99 links every finding, from either, to the model, the IM and the SPA.</p>
+    </div>
+    <div class="offer">
+      <div class="pillar">
+        <h3>Due diligence</h3>
+        <p>Our AI diligence and your advisers’ reports, in one set of findings</p>
+        <ul class="rows">
+          <li><span>P99 AI diligence</span><span>Every workstream, cited</span></li>
+          <li><span>Legal, technical and tax advisers</span><span>Ingested and reconciled</span></li>
+          <li><span>Seller Q&amp;A</span><span>Tracked</span></li>
+        </ul>
+      </div>
+      <span class="offer__arrow" aria-hidden="true">→</span>
+      <div class="pillar">
+        <h3>Valuation and documents</h3>
+        <p>Each finding priced, protected or planned for</p>
+        <ul class="rows">
+          <li><span>Model and valuation</span><span>Priced</span></li>
+          <li><span>IM and IC memo</span><span>Versioned</span></li>
+          <li><span>SPA mark-up</span><span>Auditable</span></li>
+          <li><span>Integration plan</span><span>Owned</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.onto-band { color: var(--color-on-ink); }
+.onto-band .head p { color: var(--color-on-ink-2); }
+.onto { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 4fr); gap: var(--space-2xl); margin-top: var(--space-2xl); }
+.onto__wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.onto__wires path { fill: none; stroke: var(--color-on-ink-rule); stroke-width: 1; }
+.onto__wires path.is-on { stroke: var(--color-red-on-ink); stroke-width: 1.5; }
+.col__label { font-size: var(--text-sm); color: var(--color-on-ink-3); padding-bottom: var(--space-sm); margin-bottom: var(--space-sm); border-bottom: 1px solid var(--color-on-ink-rule); }
+.finds { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.find { position: relative; z-index: 1; background: var(--color-ink-2); border: 1px solid var(--color-on-ink-rule); border-radius: var(--radius); transition: border-color var(--dur) var(--ease); }
+.find.is-on { border-color: var(--color-red-on-ink); background: var(--color-ink-3); }
+.find__tog { width: 100%; display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: var(--space-sm); align-items: start; padding: var(--space-sm) var(--space-md) var(--space-xs); text-align: left; font: inherit; color: var(--color-on-ink); background: none; border: 0; cursor: pointer; }
+.find__box { width: 1rem; height: 1rem; margin-top: var(--space-2xs); border: 1px solid var(--color-on-ink-3); border-radius: 1px; display: grid; place-items: center; }
+.find.is-on .find__box { background: var(--color-red-on-ink); border-color: var(--color-red-on-ink); }
+.find.is-on .find__box::after { content: ""; width: 6px; height: 3px; border: solid var(--color-ink); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+.find__title { display: block; font-size: var(--text-sm); font-weight: 500; line-height: 1.35; }
+.find__meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); margin-top: 2px; font-size: var(--text-xs); color: var(--color-on-ink-3); }
+.find__ws { font-size: var(--text-xs); color: var(--color-on-ink-2); white-space: nowrap; }
+.find__conf.is-low { color: var(--color-red-on-ink); }
+.find__opts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); padding: 0 var(--space-md) var(--space-sm) calc(var(--space-md) + 1.25rem + var(--space-sm)); }
+.opt { min-height: 28px; padding: 0 var(--space-sm); font: 500 var(--text-xs)/1 var(--font-body); color: var(--color-on-ink-2); background: none; border: 1px solid var(--color-on-ink-rule); border-radius: 999px; cursor: pointer; }
+.opt:hover { color: var(--color-on-ink); border-color: var(--color-on-ink-3); }
+.opt[aria-pressed="true"] { color: var(--color-ink); background: var(--color-red-on-ink); border-color: var(--color-red-on-ink); }
+.opt.is-std::after { content: " ·"; }
+.find__why { font-size: var(--text-xs); color: var(--color-on-ink-3); }
+.treats { display: grid; align-content: space-around; height: calc(100% - 2.6rem); margin: 0; padding: 0; list-style: none; }
+.treat { position: relative; z-index: 1; padding: var(--space-sm) var(--space-md); font-size: var(--text-sm); text-align: center; color: var(--color-on-ink-2); background: var(--color-ink); border: 1px solid var(--color-on-ink-rule); border-radius: 999px; }
+.treat.is-on { color: var(--color-on-ink); border-color: var(--color-red-on-ink); }
+.out { position: relative; z-index: 1; display: grid; gap: var(--space-xl); align-content: space-between; }
+.panel__h { font-size: var(--text-sm); color: var(--color-on-ink-3); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-on-ink-rule); }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-sm); }
+.figbox { padding: var(--space-md); border: 1px solid var(--color-on-ink-rule); background: var(--color-ink-2); }
+.figbox__k { font-size: var(--text-xs); color: var(--color-on-ink-2); }
+.figbox__v { display: block; margin-top: var(--space-2xs); font-family: var(--font-display); font-size: clamp(1.75rem, 1.4vw + 1rem, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.figbox__d { display: block; font-family: var(--font-figure); font-size: var(--text-xs); color: var(--color-on-ink-3); min-height: 1.4em; }
+.figbox__d.is-neg { color: var(--color-red-on-ink); }
+.figbox__d.is-pos { color: var(--color-pos); }
+.list { margin: 0; padding: 0; list-style: none; min-height: 4.5rem; }
+.list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md); padding-block: var(--space-xs); border-bottom: 1px solid var(--color-on-ink-rule); font-size: var(--text-sm); animation: rise var(--dur) var(--ease); }
+.list li span:last-child { font-size: var(--text-xs); color: var(--color-on-ink-3); }
+.list .empty { color: var(--color-on-ink-3); animation: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.onto__note { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); font-size: var(--text-xs); color: var(--color-on-ink-3); }
+.onto__reset { font: inherit; color: var(--color-on-ink-2); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.onto__reset:hover { color: var(--color-on-ink); }
+@media (max-width: 64rem) { .onto { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .onto__wires, .onto__treats { display: none; } }
+</style>
+<section class="section onto-band" id="ontology" aria-labelledby="onto-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="onto-title">Every finding priced, protected or planned for</h2>
+      <p>Choose how each finding is handled. The dot marks market practice.</p>
+    </div>
+    <div class="onto" id="onto">
+      <svg class="onto__wires" id="wires" aria-hidden="true"></svg>
+      <div>
+        <p class="col__label">Findings</p>
+        <ul class="finds" id="finds"></ul>
+      </div>
+      <div class="onto__treats">
+        <p class="col__label">Treatment</p>
+        <ul class="treats" id="treats"></ul>
+      </div>
+      <div class="out" aria-live="polite">
+        <div id="p-price">
+          <p class="panel__h">Valuation</p>
+          <div class="figs">
+            <div class="figbox"><span class="figbox__k">Purchase price</span><span class="figbox__v" id="ev">€120.0m</span><span class="figbox__d" id="evd"></span></div>
+            <div class="figbox"><span class="figbox__k">Equity IRR</span><span class="figbox__v" id="irr">9.80%</span><span class="figbox__d" id="irrd"></span></div>
+          </div>
+        </div>
+        <div id="p-spa"><p class="panel__h">SPA terms</p><ul class="list" id="spa"></ul></div>
+        <div id="p-plan"><p class="panel__h">Integration plan</p><ul class="list" id="plan"></ul></div>
+      </div>
+    </div>
+    <div class="onto__note"><span>Sample 150 MW solar and storage deal; illustrative figures, not client data</span><button class="onto__reset" id="reset" type="button">Clear all</button></div>
+  </div>
+</section>
+
+
+
+<style>
+/* lit sections: colours move from ink to paper as the lamp comes on (--lit, set by the circuit script) */
+:root { --lit: 0; }
+.lightable {
+  --fg: color-mix(in oklab, #0E1621 calc(var(--lit) * 100%), #F6F5F2);
+  --fg2: color-mix(in oklab, #3A4556 calc(var(--lit) * 100%), #AEB6C2);
+  --fg3: color-mix(in oklab, #5B6575 calc(var(--lit) * 100%), #9AA4B3);
+  --rule: color-mix(in oklab, #C9C5BC calc(var(--lit) * 100%), #3A475C);
+  --accent: color-mix(in oklab, #8C1D2B calc(var(--lit) * 100%), #E0707C);
+  color: var(--fg);
+}
+.lightable .btn { background: var(--fg); color: color-mix(in oklab, #F6F5F2 calc(var(--lit) * 100%), #0E1621); }
+.lightable .btn:hover { background: var(--accent); color: #FFFFFF; }
+.lightable :focus-visible { outline-color: var(--accent); }
+.asset { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
+.scene--room { grid-column: 1 / span 5; height: 440px; }
+.asset__text { grid-column: 7 / span 6; display: grid; gap: var(--space-lg); }
+.asset__text > p { color: var(--fg2); max-width: 44ch; }
+.flow { margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.flow li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); padding-block: var(--space-lg); border-top: 1px solid var(--rule); }
+.flow li:last-child { border-bottom: 1px solid var(--rule); }
+.flow b { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); }
+.flow span { color: var(--fg2); }
+.flow li.is-key { border-top: 2px solid var(--accent); }
+.flow li.is-key b { color: var(--accent); }
+@media (max-width: 60rem) { .scene--room, .asset__text { grid-column: 1 / -1; } .scene--room { height: 280px; } }
+@media (max-width: 40rem) { .flow li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
+</style>
+<section class="section lightable" id="asset" aria-labelledby="asset-title">
+  <div class="container asset">
+    <div class="scene scene--room" id="scene-room" aria-hidden="true"></div>
+    <div class="asset__text">
+      <h2 id="asset-title">Your past diligence becomes an asset</h2>
+      <p>The reports you already paid for stop being sunk cost. Every deal starts where the last one ended.</p>
+      <ol class="flow">
+        <li><b>Closed deals and DD reports</b><span>Train the agents on your judgement</span></li>
+        <li><b>Corporate and fleet archive</b><span>Checks what the seller claims</span></li>
+        <li><b>The new data room</b><span>Read page by page</span></li>
+        <li class="is-key"><b>The next deal</b><span>Faster and sharper</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
+.contact__grid h2 { grid-column: 1 / span 6; font-size: var(--text-display); max-width: 9ch; }
+.contact__act { grid-column: 8 / span 5; display: grid; gap: var(--space-lg); justify-items: start; }
+.contact__act p { color: var(--fg2); max-width: 40ch; }
+.addr { font-size: var(--text-sm); color: var(--fg3); }
+@media (max-width: 60rem) { .contact__grid h2, .contact__act { grid-column: 1 / -1; } }
+</style>
+<section class="section contact lightable" id="contact" aria-labelledby="con-title">
+  <div class="container contact__grid">
+    <h2 id="con-title">P99 is in stealth</h2>
+    <div class="contact__act">
+      <p>Want to transform your investment process? Running a process in the next six months? We would like to hear about it.</p>
+      <a class="btn" href="mailto:hello@p99power.com?subject=P99%20conversation">Request a conversation</a>
+      <p class="addr">hello@p99power.com</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot { font-size: var(--text-xs); padding-block: var(--space-xl); border-top: 1px solid var(--rule); color: var(--fg3); }
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); }
+.foot .brand { color: var(--fg); }
+.foot .brand svg { width: 32px; }
+.foot .brand span { font-size: 1.15rem; }
+</style>
+<footer class="foot lightable">
+  <div class="container foot__row">
+    <a class="brand" href="#top" aria-label="P99, back to top"><svg viewBox="20 22 160 113" aria-hidden="true"><path fill-rule="evenodd" d="M64 62a36 36 0 1 0 72 0a36 36 0 1 0 -72 0Z M74 62a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z"/><path d="M33.24 130.39L77.19 49.59L68.41 44.81L24.45 125.61ZM175.55 125.61L131.59 44.81L122.81 49.59L166.76 130.39Z"/></svg><span>P99</span></a>
+    <span>Sample deal figures are illustrative</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+{
+  const BASE = { ev: 120.0, irr: 9.80 };
+  const TREATS = [{ id: 'price', name: 'Price it', short: 'Price' }, { id: 'spa', name: 'Protect in SPA', short: 'SPA' }, { id: 'plan', name: 'Plan for it', short: 'Plan' }];
+  const FINDS = [
+    { id: 'f1', ws: 'Grid', title: 'Grid connection lapses before COD', src: 'VDR 3.2.4, p. 41', conf: 'P99', std: 'spa', why: 'Market: condition precedent',
+      o: { spa: 'CP: grid extension signed', price: { ev: -3.5, irr: -0.40 }, plan: 'File extension in first 30 days' } },
+    { id: 'f2', ws: 'Commercial', title: 'PPA indexation capped at 2%', src: 'VDR 5.1.2, p. 12', conf: 'P99', std: 'price', why: 'Disclosed contract term: price it',
+      o: { price: { ev: -4.0, irr: -0.35 } } },
+    { id: 'f3', ws: 'Technical', title: 'Inverter warranty ends in year five', src: 'VDR 4.3.1, p. 7', conf: 'P99', std: 'plan', why: 'Known wear: indemnity is not market',
+      o: { plan: 'Tender extended warranty in year four', price: { ev: -1.2, irr: -0.10 } } },
+    { id: 'f4', ws: 'Legal', title: 'Lease assignment needs consent', src: 'VDR 2.4.6, p. 3', conf: 'Low', low: true, std: 'spa', why: 'Market: condition precedent',
+      o: { spa: 'CP: landowner consent' } },
+    { id: 'f5', ws: 'HSE', title: 'Soil contamination at substation', src: 'VDR 7.2.1, p. 18', conf: 'P99', std: 'spa', why: 'Market: specific indemnity',
+      o: { spa: 'Environmental indemnity', price: { ev: -0.6, irr: -0.05 }, plan: 'Remediate in the 100-day plan' } },
+    { id: 'f6', ws: 'Tax', title: 'Tax losses usable after closing', src: 'VDR 6.1.3, p. 22', conf: 'P99', std: 'price', why: 'Upside: price it, no warranty sought',
+      o: { price: { ev: 0.8, irr: 0.08 } } }
+  ];
+  const sel = new Map([['f1', 'spa'], ['f2', 'price'], ['f3', 'plan']]);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const order = ['price', 'spa', 'plan'];
+
+  $('finds').innerHTML = FINDS.map((f) => `<li class="find" id="${f.id}">
+    <button class="find__tog" type="button" aria-pressed="false" data-f="${f.id}"><span class="find__box" aria-hidden="true"></span><span><span class="find__title">${esc(f.title)}</span><span class="find__meta"><span>${esc(f.src)}</span><span class="find__conf${f.low ? ' is-low' : ''}">${esc(f.conf)}</span></span></span><span class="find__ws">${esc(f.ws)}</span></button>
+    <div class="find__opts" role="group" aria-label="Treatment for ${esc(f.title)}">${order.filter((t) => f.o[t]).map((t) => `<button class="opt${t === f.std ? ' is-std' : ''}" type="button" data-f="${f.id}" data-t="${t}" aria-pressed="false"${t === f.std ? ' title="Market practice"' : ''}>${TREATS.find((x) => x.id === t).short}</button>`).join('')}<span class="find__why">${esc(f.why)}</span></div>
+  </li>`).join('');
+  $('treats').innerHTML = TREATS.map((t) => `<li class="treat" id="t-${t.id}">${t.name}</li>`).join('');
+
+  const fmtEv = (v) => '€' + v.toFixed(1) + 'm';
+  const fmtIrr = (v) => v.toFixed(2) + '%';
+  const shown = { ev: BASE.ev, irr: BASE.irr };
+  function tween(key, to, el, fmt) {
+    const from = shown[key];
+    if (reduce || Math.abs(to - from) < 1e-9) { shown[key] = to; el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 420;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); else shown[key] = to; };
+    requestAnimationFrame(step);
+  }
+  function delta(el, d, unit) {
+    if (Math.abs(d) < 1e-9) { el.textContent = 'Base case'; el.className = 'figbox__d'; return; }
+    const s = d > 0 ? '+' : '−';
+    el.textContent = unit === 'm' ? `${s}€${Math.abs(d).toFixed(1)}m vs base` : `${s}${Math.round(Math.abs(d) * 100)} bps vs base`;
+    el.className = 'figbox__d ' + (d < 0 ? 'is-neg' : 'is-pos');
+  }
+
+  const wires = $('wires'), box = $('onto');
+  function pt(el, side) { const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); return { x: (side === 'r' ? r.right : r.left) - b.left, y: r.top + Math.min(r.height / 2, 40) - b.top }; }
+  function curve(a, z) { const c = (z.x - a.x) * 0.5; return `M${a.x},${a.y} C${a.x + c},${a.y} ${z.x - c},${z.y} ${z.x},${z.y}`; }
+  function drawWires() {
+    if (getComputedStyle(wires).display === 'none') return;
+    let html = '';
+    FINDS.forEach((f) => { const t = sel.get(f.id) || f.std; html += `<path class="${sel.has(f.id) ? 'is-on' : ''}" d="${curve(pt($(f.id), 'r'), pt($('t-' + t), 'l'))}"/>`; });
+    TREATS.forEach((t) => { const live = [...sel.values()].includes(t.id); html += `<path class="${live ? 'is-on' : ''}" d="${curve(pt($('t-' + t.id), 'r'), pt($('p-' + t.id), 'l'))}"/>`; });
+    wires.innerHTML = html;
+  }
+  function render() {
+    let ev = BASE.ev, irr = BASE.irr; const spa = [], plan = [];
+    FINDS.forEach((f) => {
+      const t = sel.get(f.id), li = $(f.id);
+      li.classList.toggle('is-on', !!t);
+      li.querySelector('.find__tog').setAttribute('aria-pressed', String(!!t));
+      li.querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+      if (t === 'price') { ev += f.o.price.ev; irr += f.o.price.irr; }
+      if (t === 'spa') spa.push(f);
+      if (t === 'plan') plan.push(f);
+    });
+    TREATS.forEach((t) => $('t-' + t.id).classList.toggle('is-on', [...sel.values()].includes(t.id)));
+    tween('ev', ev, $('ev'), fmtEv); tween('irr', irr, $('irr'), fmtIrr);
+    delta($('evd'), ev - BASE.ev, 'm'); delta($('irrd'), irr - BASE.irr, 'bps');
+    $('spa').innerHTML = spa.length ? spa.map((f) => `<li><span>${esc(f.o.spa)}</span><span>${esc(f.ws)}</span></li>`).join('') : '<li class="empty"><span>None yet</span></li>';
+    $('plan').innerHTML = plan.length ? plan.map((f) => `<li><span>${esc(f.o.plan)}</span><span>${esc(f.ws)}</span></li>`).join('') : '<li class="empty"><span>None yet</span></li>';
+    drawWires();
+  }
+  $('finds').addEventListener('click', (e) => {
+    const o = e.target.closest('.opt'), g = e.target.closest('.find__tog');
+    if (o) { const id = o.dataset.f; sel.get(id) === o.dataset.t ? sel.delete(id) : sel.set(id, o.dataset.t); }
+    else if (g) { const id = g.dataset.f, f = FINDS.find((x) => x.id === id); sel.has(id) ? sel.delete(id) : sel.set(id, f.std); }
+    else return;
+    render();
+  });
+  $('reset').addEventListener('click', () => { sel.clear(); render(); });
+  const ro = new ResizeObserver(drawWires); ro.observe(box);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires);
+  render();
+}
+</script>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const cv = $('circuit'), ctx = cv.getContext('2d'), root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED = 230, SPACING = 44, EMAX = 380;
+  const LINE = '#3A475C', WIRE = '#2F3C51', FAINT = '#253246';
+  let vw = 0, vh = 0, dpr = 1, G = null, els = [], energy = 0, lit = 0, litSet = -1, acc = 0, last = 0, built = false;
+  const mouse = { x: -9999, y: -9999, on: false };
+
+  function sprite(stops) {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    stops.forEach(([o, col]) => g.addColorStop(o, col)); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return c;
+  }
+  const sprDark = sprite([[0, 'rgba(255,244,214,1)'], [0.16, 'rgba(255,217,138,0.95)'], [0.42, 'rgba(255,170,80,0.22)'], [1, 'rgba(255,150,60,0)']]);
+  const sprLight = sprite([[0, 'rgba(176,92,12,1)'], [0.2, 'rgba(206,122,30,0.9)'], [0.45, 'rgba(230,150,60,0.25)'], [1, 'rgba(230,150,60,0)']]);
+
+  const rect = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
+  const poly = (pts) => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y)); return { pts, L, len: L[L.length - 1] }; };
+  function at(p, s) {
+    const L = p.L, P = p.pts; if (s <= 0) return P[0]; if (s >= p.len) return P[P.length - 1];
+    let lo = 0, hi = L.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (L[m] <= s) lo = m; else hi = m; }
+    const a = P[lo], b = P[hi], k = (s - L[lo]) / ((L[hi] - L[lo]) || 1); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+  }
+  function sag(out, a, b, d, n) { for (let i = 1; i <= n; i++) { const t = i / n; out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t + 4 * d * t * (1 - t) }); } }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+
+  function build() {
+    const S = rect($('scene-solar')), B = rect($('scene-grid')), R = rect($('scene-room')), A = rect($('asset'));
+    const ref = document.querySelector('#offer .container'), rr = rect(ref);
+    const gx = Math.max(10, rr.x + parseFloat(getComputedStyle(ref).paddingLeft) - 30);
+    const pA = { x: S.x + S.w * 0.17, y: S.y + S.h * 0.06 }, pB = { x: S.x + S.w * 0.97, y: pA.y }, pD = { x: S.x + S.w * 0.03, y: S.y + S.h * 0.58 };
+    const pp = (u, v) => ({ x: pA.x + (pB.x - pA.x) * u + (pD.x - pA.x) * v, y: pA.y + (pB.y - pA.y) * u + (pD.y - pA.y) * v });
+    const pC = pp(1, 1), groundS = S.y + S.h * 0.86, busY = pD.y + 12;
+    const busL = { x: pD.x + 6, y: busY }, inv = { x: Math.min(S.x + S.w - 14, pC.x + 30), w: 26, h: 34 }; inv.y = groundS - inv.h;
+    const busR = { x: inv.x, y: busY };
+    const groundB = B.y + B.h - 12, topB = B.y + 16, armY = topB + 30, attY = armY + 14;
+    const sub = { x: inv.x, w: 50, h: 40 }; sub.y = groundB - sub.h;
+    const px0 = inv.x - 100, pxN = Math.max(B.x + 70, gx + 120);
+    const n = Math.max(2, Math.round((px0 - pxN) / 300) + 1), pyl = [];
+    for (let i = 0; i < n; i++) pyl.push(px0 - (px0 - pxN) * (i / (n - 1)));
+    const bw = { l: R.x + R.w * 0.12, r: R.x + R.w * 0.88, t: R.y + R.h * 0.06, b: R.y + R.h * 0.62 };
+    const sock = { x: R.x + R.w * 0.2, y: R.y + R.h * 0.55 }, lampX = R.x + R.w * 0.42, floorY = R.y + R.h * 0.86;
+    const shadeT = R.y + R.h * 0.17, shadeB = R.y + R.h * 0.29, bulbY = shadeB - 6;
+
+    const P = [{ x: busL.x + 40, y: busY }, busR, { x: inv.x, y: inv.y + inv.h / 2 }, { x: inv.x, y: groundS }, { x: inv.x, y: sub.y + sub.h / 2 }, { x: inv.x, y: attY }];
+    let a = { x: pyl[0] + 30, y: attY }; P.push(a);
+    for (let i = 1; i < n; i++) { const b = { x: pyl[i] + 30, y: attY }; sag(P, a, b, 24, 18); a = b; }
+    sag(P, a, { x: pyl[n - 1] - 30, y: attY }, 9, 6);
+    sag(P, { x: pyl[n - 1] - 30, y: attY }, { x: gx, y: attY + 80 }, 16, 10);
+    P.push({ x: gx, y: sock.y }, sock, { x: sock.x, y: bw.b + 2 }, { x: sock.x + R.w * 0.05, y: floorY }, { x: lampX, y: floorY }, { x: lampX, y: bulbY });
+    const path = poly(P), wire = new Path2D(); wire.moveTo(P[0].x, P[0].y); for (let i = 1; i < P.length; i++) wire.lineTo(P[i].x, P[i].y);
+    const faint = new Path2D(); faint.moveTo(pyl[0] - 30, attY); for (let i = 1; i < n; i++) { const pts = []; sag(pts, { x: pyl[i - 1] - 30, y: attY }, { x: pyl[i] - 30, y: attY }, 24, 18); pts.forEach((q) => faint.lineTo(q.x, q.y)); }
+    const hero = rect(document.querySelector('.hero'));
+    G = { S, B, R, A, gx, pA, pB, pC, pD, pp, groundS, busY, busL, busR, inv, groundB, topB, armY, attY, sub, pyl, bw, sock, lampX, floorY, shadeT, shadeB, bulbY,
+      path, wire, faint, heroBottom: hero.y + hero.h, docH: document.documentElement.scrollHeight, lightTop: A.y };
+    els.forEach((e) => { if (!e.loc) e.s = Math.min(e.s, path.len); });
+    if (!built) { built = true; for (let s = path.len - 10; s > 0; s -= SPACING) els.push({ s, loc: null }); }
+  }
+
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); vw = innerWidth; vh = innerHeight; cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); }
+  function sun(t) {
+    if (mouse.on && mouse.y + scrollY < G.heroBottom) return { x: mouse.x, y: mouse.y + scrollY, live: true };
+    return { x: G.S.x + G.S.w * (0.55 + 0.38 * Math.sin(t * 0.22)), y: G.S.y - 40, live: false };
+  }
+  const glowAt = (x, y, s) => Math.exp(-((x - s.x) ** 2 + (y - s.y) ** 2) / (2 * 150 * 150));
+  // scroll position decides how far the lamp has filled the page with light
+  const litTarget = () => clamp((0.9 * vh - (G.lightTop - scrollY)) / (0.55 * vh), 0, 1);
+  function applyLit() { if (Math.abs(lit - litSet) > 0.003) { litSet = lit; root.style.setProperty('--lit', lit.toFixed(3)); } }
+
+  function spawn(sn) {
+    let best = null, bg = -1;
+    for (let k = 0; k < 3; k++) { const i = Math.floor(Math.random() * 8), j = Math.floor(Math.random() * 5), c = G.pp((i + 0.5) / 8, (j + 0.5) / 5), g = glowAt(c.x, c.y, sn); if (g > bg) { bg = g; best = [i, j]; } }
+    const u = (best[0] + 0.5) / 8, v = (best[1] + 0.5) / 5, c = G.pp(u, v), e = G.pp(u, 1);
+    els.push({ s: 0, loc: poly([c, e, { x: e.x, y: G.busY }, G.busR]) });
+  }
+
+  function update(dt, t) {
+    lit += (litTarget() - lit) * Math.min(1, dt * 5); applyLit();
+    const sn = sun(t), centre = G.pp(0.5, 0.5);
+    const near = sn.live ? Math.exp(-((sn.x - centre.x) ** 2 + (sn.y - centre.y) ** 2) / (2 * (G.S.w * 0.7) ** 2)) : 0;
+    acc += (5.2 + 30 * near) * dt;
+    while (acc >= 1) { acc -= 1; if (els.length < EMAX) spawn(sn); }
+    const mx = mouse.x, my = mouse.y + scrollY, len = G.path.len;
+    for (let i = els.length - 1; i >= 0; i--) {
+      const e = els[i], p = e.loc ? at(e.loc, e.s) : at(G.path, e.s);
+      let v = SPEED * dt;
+      if (mouse.on) { const d = Math.hypot(p.x - mx, p.y - my); if (d < 150) v *= 1 + 1.6 * (1 - d / 150); }
+      if (e.loc) { e.s += v; if (e.s >= e.loc.len) { e.s -= e.loc.len; e.loc = null; } continue; }
+      e.s += v;
+      if (e.s >= len) { els.splice(i, 1); energy += 1; }
+    }
+    energy *= Math.exp(-dt / 0.6);
+  }
+
+  function seg(x1, y1, x2, y2) { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); }
+  function pylon(x) {
+    const top = G.topB, gb = G.groundB, aY = G.armY, k = 5;
+    ctx.beginPath();
+    ctx.moveTo(x - 17, gb); ctx.lineTo(x - 4, aY + 6); ctx.lineTo(x, top); ctx.lineTo(x + 4, aY + 6); ctx.lineTo(x + 17, gb);
+    for (let i = 0; i < k; i++) { const t0 = i / k, t1 = (i + 1) / k, yA = gb + (aY + 6 - gb) * t0, yB = gb + (aY + 6 - gb) * t1, wA = 17 - 13 * t0, wB = 17 - 13 * t1; seg(x - wA, yA, x + wB, yB); seg(x + wA, yA, x - wB, yB); }
+    seg(x - 34, aY, x + 34, aY); ctx.moveTo(x - 34, aY); ctx.lineTo(x, aY - 12); ctx.lineTo(x + 34, aY);
+    seg(x - 30, aY, x - 30, aY + 14); seg(x + 30, aY, x + 30, aY + 14);
+    ctx.stroke();
+  }
+
+  function draw(t) {
+    const sy = scrollY, y0 = sy - 80, y1 = sy + vh + 80, vis = (a, b) => b > y0 && a < y1;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(dpr, 0, 0, dpr, -scrollX * dpr, -sy * dpr);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const sn = sun(t), R = G.R, { lampX, bulbY, floorY, shadeT, shadeB, bw } = G;
+
+    // the light: from the lamp out, then the whole lower page turns to paper
+    if (lit > 0.002) {
+      const top = G.lightTop, fade = 150;
+      ctx.save(); ctx.beginPath(); ctx.rect(scrollX, top, vw, G.docH - top); ctx.clip();
+      const g = ctx.createLinearGradient(0, top, 0, top + fade);
+      g.addColorStop(0, 'rgba(246,244,238,0)'); g.addColorStop(1, `rgba(246,244,238,${lit})`);
+      ctx.fillStyle = g; ctx.fillRect(scrollX, top, vw, G.docH - top);
+      const rad = Math.max(vw, vh) * (0.4 + 0.9 * lit), rg = ctx.createRadialGradient(lampX, bulbY, 0, lampX, bulbY, rad);
+      rg.addColorStop(0, `rgba(255,236,196,${0.95 * Math.min(1, lit * 1.6)})`); rg.addColorStop(0.35, `rgba(255,226,170,${0.45 * lit})`); rg.addColorStop(1, 'rgba(255,226,170,0)');
+      ctx.fillStyle = rg; ctx.fillRect(lampX - rad, bulbY - rad, rad * 2, rad * 2);
+      ctx.restore();
+    }
+
+    if (vis(G.S.y - 200, G.groundS + 20)) {
+      if (sn.live) { const g = ctx.createRadialGradient(sn.x, sn.y, 0, sn.x, sn.y, 260); g.addColorStop(0, 'rgba(255,214,140,0.16)'); g.addColorStop(1, 'rgba(255,214,140,0)'); ctx.fillStyle = g; ctx.fillRect(sn.x - 260, sn.y - 260, 520, 520); }
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+      ctx.beginPath(); seg(G.S.x, G.groundS, G.S.x + G.S.w, G.groundS);
+      [0.22, 0.82].forEach((u) => { const p = G.pp(u, 0.35); seg(p.x, p.y, p.x, G.groundS); });
+      [0.14, 0.86].forEach((u) => { const p = G.pp(u, 1); seg(p.x, p.y, p.x, G.groundS); });
+      ctx.stroke();
+      const { pA, pB, pC, pD } = G;
+      ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pC.x, pC.y); ctx.lineTo(pD.x, pD.y); ctx.closePath(); ctx.fillStyle = '#132036'; ctx.fill();
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 5; j++) {
+        const a = G.pp(i / 8, j / 5), b = G.pp((i + 1) / 8, j / 5), c = G.pp((i + 1) / 8, (j + 1) / 5), d = G.pp(i / 8, (j + 1) / 5), m = G.pp((i + 0.5) / 8, (j + 0.5) / 5);
+        const gl = glowAt(m.x, m.y, sn) * (sn.live ? 1 : 0.55);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath();
+        ctx.fillStyle = `rgba(255,205,125,${0.03 + 0.42 * gl})`; ctx.fill();
+      }
+      ctx.strokeStyle = '#2B3C57'; ctx.beginPath();
+      for (let i = 1; i < 8; i++) { const a = G.pp(i / 8, 0), b = G.pp(i / 8, 1); seg(a.x, a.y, b.x, b.y); }
+      for (let j = 1; j < 5; j++) { const a = G.pp(0, j / 5), b = G.pp(1, j / 5); seg(a.x, a.y, b.x, b.y); }
+      ctx.stroke();
+      ctx.strokeStyle = '#4A5A73'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pC.x, pC.y); ctx.lineTo(pD.x, pD.y); ctx.closePath(); ctx.stroke();
+      ctx.strokeStyle = WIRE; ctx.lineWidth = 2; ctx.beginPath(); seg(G.busL.x, G.busY, G.busR.x, G.busY); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,200,120,0.3)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#0E1621'; ctx.strokeStyle = LINE; ctx.lineWidth = 1; const iv = G.inv;
+      ctx.fillRect(iv.x - iv.w / 2, iv.y, iv.w, iv.h); ctx.strokeRect(iv.x - iv.w / 2, iv.y, iv.w, iv.h);
+    }
+
+    if (vis(G.topB - 30, G.groundB + 10)) {
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.beginPath(); seg(G.B.x, G.groundB, G.B.x + G.B.w, G.groundB); ctx.stroke();
+      const s = G.sub; ctx.fillStyle = '#0E1621'; ctx.fillRect(s.x - s.w / 2, s.y, s.w, s.h); ctx.strokeRect(s.x - s.w / 2, s.y, s.w, s.h);
+      ctx.beginPath(); ctx.arc(s.x - 6, s.y + s.h * 0.62, 7, 0, Math.PI * 2); ctx.moveTo(s.x + 13, s.y + s.h * 0.62); ctx.arc(s.x + 6, s.y + s.h * 0.62, 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); seg(s.x - 16, s.y, s.x - 16, G.attY - 8); seg(s.x + 16, s.y, s.x + 16, G.attY - 8); seg(s.x - 22, G.attY - 8, s.x + 22, G.attY - 8); ctx.stroke();
+      G.pyl.forEach(pylon);
+      ctx.strokeStyle = FAINT; ctx.lineWidth = 1; ctx.stroke(G.faint);
+    }
+
+    // the wire: one line, warm while current runs; darker where the page is lit
+    ctx.lineWidth = 1.5; ctx.strokeStyle = WIRE; ctx.stroke(G.wire);
+    ctx.strokeStyle = 'rgba(255,200,120,0.26)'; ctx.stroke(G.wire);
+    if (lit > 0.02) {
+      ctx.save(); ctx.beginPath(); ctx.rect(scrollX, G.lightTop, vw, G.docH); ctx.clip();
+      ctx.strokeStyle = `rgba(120,98,70,${0.75 * lit})`; ctx.stroke(G.wire); ctx.restore();
+    }
+
+    if (vis(R.y - 60, R.y + R.h + 60)) {
+      const cone = ctx.createLinearGradient(0, shadeB, 0, floorY + 20);
+      cone.addColorStop(0, `rgba(255,214,150,${0.18 + 0.2 * lit})`); cone.addColorStop(1, 'rgba(255,214,150,0)');
+      if (lit > 0.01) { ctx.globalAlpha = Math.min(1, lit * 2); ctx.fillStyle = cone; ctx.beginPath(); ctx.moveTo(lampX - R.w * 0.085, shadeB); ctx.lineTo(lampX + R.w * 0.085, shadeB); ctx.lineTo(lampX + R.w * 0.26, floorY + 20); ctx.lineTo(lampX - R.w * 0.26, floorY + 20); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; }
+      ctx.lineWidth = 1; ctx.strokeStyle = mix('#3A475C', '#8D877C', lit);
+      ctx.beginPath();
+      ctx.rect(bw.l, bw.t, bw.r - bw.l, bw.b - bw.t);
+      seg(R.x, R.y + R.h, bw.l, bw.b); seg(R.x + R.w, R.y + R.h, bw.r, bw.b); seg(R.x, R.y - R.h * 0.04, bw.l, bw.t); seg(R.x + R.w, R.y - R.h * 0.04, bw.r, bw.t);
+      const wl = R.x + R.w * 0.58, wr = R.x + R.w * 0.8, wt = R.y + R.h * 0.15, wb = R.y + R.h * 0.43;
+      ctx.rect(wl, wt, wr - wl, wb - wt); seg((wl + wr) / 2, wt, (wl + wr) / 2, wb); seg(wl, (wt + wb) / 2, wr, (wt + wb) / 2);
+      ctx.rect(G.sock.x - 6, G.sock.y - 8, 12, 16);
+      ctx.stroke();
+      ctx.strokeStyle = mix('#5B6A82', '#3A4556', lit); ctx.lineWidth = 1.5; ctx.beginPath();
+      seg(lampX - R.w * 0.05, floorY, lampX + R.w * 0.05, floorY); seg(lampX, floorY, lampX, shadeB);
+      ctx.moveTo(lampX - R.w * 0.045, shadeT); ctx.lineTo(lampX + R.w * 0.045, shadeT); ctx.lineTo(lampX + R.w * 0.085, shadeB); ctx.lineTo(lampX - R.w * 0.085, shadeB); ctx.closePath();
+      ctx.stroke();
+      const on = Math.min(1, lit * 1.4 + 0.15 * Math.min(1, energy / 4));
+      ctx.fillStyle = `rgba(255,226,160,${0.15 + 0.85 * on})`; ctx.beginPath(); ctx.arc(lampX, bulbY, 5, 0, Math.PI * 2); ctx.fill();
+      if (on > 0.02) { const r = 20 + 36 * on; ctx.globalAlpha = on; ctx.globalCompositeOperation = lit > 0.5 ? 'source-over' : 'lighter'; ctx.drawImage(lit > 0.5 ? sprLight : sprDark, lampX - r * 0.5, bulbY - r * 0.5, r, r); ctx.drawImage(sprDark, lampX - r, bulbY - r, r * 2, r * 2); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    }
+
+    const mx = mouse.x, my = mouse.y + sy, split = G.lightTop, onLight = lit > 0.45;
+    for (const pass of [0, 1]) {
+      ctx.globalCompositeOperation = pass === 0 ? 'lighter' : 'source-over';
+      for (const e of els) {
+        const p = e.loc ? at(e.loc, e.s) : at(G.path, e.s);
+        if (p.y < y0 || p.y > y1) continue;
+        const light = onLight && p.y > split; if ((pass === 1) !== light) continue;
+        let r = light ? 6 : 7; if (mouse.on) { const d = Math.hypot(p.x - mx, p.y - my); if (d < 150) r += 5 * (1 - d / 150); }
+        ctx.drawImage(light ? sprLight : sprDark, p.x - r, p.y - r, r * 2, r * 2);
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function frame(now) {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    update(dt, now / 1000); draw(now / 1000);
+    requestAnimationFrame(frame);
+  }
+  let pending = false;
+  const still = () => { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; lit = litTarget(); applyLit(); draw(0); }); };
+
+  size(); build();
+  addEventListener('resize', () => { size(); build(); if (reduce) still(); });
+  new ResizeObserver(() => { build(); if (reduce) still(); }).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { build(); if (reduce) still(); });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; } }, { passive: true });
+  root.addEventListener('mouseleave', () => { mouse.on = false; });
+  if (reduce) { addEventListener('scroll', still, { passive: true }); still(); }
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
